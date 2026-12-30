@@ -1,0 +1,13 @@
+[project]
+name = "agent-grove"
+version = "1.0.0"
+description = "Local Codex team runner and Git integration dashboard"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "ASYNC"]

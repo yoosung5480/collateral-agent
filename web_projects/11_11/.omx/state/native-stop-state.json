@@ -1,0 +1,14 @@
+{
+  "sessions": {
+    "01a1ca57-96e9-71d3-af6b-4f9b7bc384f6": {
+      "ordinary_no_progress_guard": {
+        "fingerprint": "ordinary|응, 맞아! **`main` 브랜치에 commit하고 push하면 자동으로 빌드·배포돼.** 배포가 끝나면 지금 사이트에 반영돼. - 코드 저장소: [github 레포](https://github.com/yoosung5480/enju_11_11) - 배포 진행 확인: [actions](https://github.com/yoosung5480/enju_11_11/actions) - 실제 사이트: [은주 선물 페이지](https://yoosung5480.github.io/enju_11_11/) 참고로 지금 구성에서는 **`templates/home.html`을 사용하지 않아.** 첫 화면은 `homepage.tsx`, 편지와 선물 화면은 `giftreveal.tsx`를 수정하면 돼!",
+        "first_seen_at": "2026-11-11T12:29:25.724Z",
+        "last_seen_at": "2026-11-11T12:29:25.724Z",
+        "repeat_count": 1,
+        "last_turn_id": "01a1ca95-3f5e-7651-9377-354005ddb714",
+        "last_thread_id": null
+      }
+    }
+  }
+}

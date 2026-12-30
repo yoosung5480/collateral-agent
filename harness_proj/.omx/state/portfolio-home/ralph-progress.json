@@ -1,0 +1,8 @@
+{
+  "score": 95, "verdict": "pass", "category_match": true,
+  "differences": ["기존 검색 입력 위치에 아홉 역량 선택 버튼을 배치했다."],
+  "suggestions": [],
+  "reasoning": "390px와 1440px 캡처에서 선택 상태와 키보드 포커스가 보이고, 해당 프로젝트 노드와 구현 사례가 일치한다.",
+  "threshold": 90, "threshold_passed": true, "next_actions": [],
+  "checks": ["All nine options and evidence links", "Pin, change, unpin, hover, Space and Enter", "Selection survives chart changes", "320, 390, 1440px layouts", "Production build"]
+}

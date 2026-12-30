@@ -1,0 +1,14 @@
+{
+  "session_id": "01a21184-7c51-7c82-a694-68dcd8eceb56",
+  "native_session_id": "01a21184-7c51-7c82-a694-68dcd8eceb56",
+  "started_at": "2026-11-25T07:03:55.142Z",
+  "cwd": "/Users/yujin/Desktop/harness_proj",
+  "state_root": "/Users/yujin/Desktop/harness_proj/.omx/state",
+  "pid": 5719,
+  "platform": "darwin",
+  "identity_schema_version": 2,
+  "process_identity": {
+    "platform": "darwin",
+    "birth": "1795590087.221977"
+  }
+}

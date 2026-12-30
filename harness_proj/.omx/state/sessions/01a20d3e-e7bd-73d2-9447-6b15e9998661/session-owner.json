@@ -1,0 +1,14 @@
+{
+  "session_id": "01a20d3e-e7bd-73d2-9447-6b15e9998661",
+  "native_session_id": "01a20d3e-e7bd-73d2-9447-6b15e9998661",
+  "started_at": "2026-11-24T11:09:19.404Z",
+  "cwd": "/Users/yujin/Desktop/harness_proj",
+  "state_root": "/Users/yujin/Desktop/harness_proj/.omx/state/sessions/01a20d3e-e7bd-73d2-9447-6b15e9998661",
+  "pid": 73709,
+  "platform": "darwin",
+  "identity_schema_version": 2,
+  "process_identity": {
+    "platform": "darwin",
+    "birth": "1795499743.532831"
+  }
+}

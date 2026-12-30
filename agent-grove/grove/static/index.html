@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Agent Grove</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <aside id="side">
+      <div class="brand">
+        <img src="/icon.svg" width="32" alt="" />Agent Grove<button
+          id="hide"
+          aria-label="닫기"
+          data-icon="x"
+        ></button>
+      </div>
+      <button class="new" id="new"><span data-icon="plus"></span>새 작업</button>
+      <section>
+        <div class="label">
+          프로젝트<button
+            title="프로젝트 추가"
+            aria-label="프로젝트 추가"
+            id="add"
+            data-icon="plus"
+          ></button>
+        </div>
+        <div id="projects"></div>
+      </section>
+      <section class="history">
+        <div class="label">최근 실행</div>
+        <div id="history"></div>
+      </section>
+      <footer>
+        <div><span class="led"></span><span id="agent-info">로컬 서버 연결 중</span></div>
+        <small id="version"></small>
+      </footer>
+    </aside>
+    <div id="shade"></div>
+    <main>
+      <header>
+        <button id="menu" aria-label="프로젝트 목록" data-icon="menu"></button>
+        <div class="crumb">
+          <span data-icon="folder"></span><span id="project-name">작업 공간</span
+          ><span data-icon="right"></span>실행 현황
+        </div>
+        <div class="grow"></div>
+        <span id="connection"><i></i>연결 중</span>
+        <button id="demo" class="secondary"><span data-icon="play"></span>연습 실행</button>
+      </header>
+      <div id="content">
+        <div id="empty" hidden></div>
+        <div id="workspace" hidden>
+          <div id="heading"></div>
+          <div id="progress"></div>
+          <div class="layout">
+            <section class="panel tree">
+              <div class="tools">
+                <button class="view active" data-view="tree">
+                  <span data-icon="tree"></span>에이전트 트리
+                </button>
+                <button class="view" data-view="deps"><span data-icon="flow"></span>의존성</button>
+                <button
+                  class="icon-btn"
+                  id="toggle"
+                  title="하위 작업 접기"
+                  aria-label="하위 작업 접기"
+                  data-icon="fold"
+                ></button>
+              </div>
+              <div id="nodes"></div>
+            </section>
+            <section class="panel" id="inspector"></section>
+          </div>
+          <div id="footnote"></div>
+        </div>
+      </div>
+    </main>
+    <dialog id="dialog"><div id="fields"></div></dialog>
+    <div role="status" aria-live="polite" id="toast" hidden></div>
+  </body>
+</html>

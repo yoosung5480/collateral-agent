@@ -1,0 +1,178 @@
+{
+  "scope": "portfolio",
+  "iterations": [
+    {
+      "reference": "Desktop main page and the requested calm professional design; mobile is compared to the same composition. No external design reference supplied.",
+      "generated_screenshots": [
+        "/private/tmp/yoosung-portfolio-desktop.png",
+        "/private/tmp/yoosung-portfolio-mobile.png"
+      ],
+      "score": 89,
+      "threshold": 90,
+      "verdict": "revise",
+      "category_match": true,
+      "differences": [
+        "Wireframe corner rules extend unevenly beyond their intended length on both viewports."
+      ],
+      "suggestions": [
+        "Draw the four corners as fixed-length strokes."
+      ],
+      "reasoning": "The two viewport sizes preserve the projects, role, and navigation hierarchy. The irregular frame competes with the mesh.",
+      "next_actions": [
+        "Fix the artwork frame, then repeat desktop and mobile rendering."
+      ]
+    },
+    {
+      "reference": "메인페이지의 짙은 녹색 영웅영역, 종이색 본문, 원본 관련 시각자료 및 사용자 전문성 요구",
+      "generated_screenshots": [
+        "/private/tmp/yoosung-final-home-1440.png",
+        "/private/tmp/yoosung-final-home-390.png",
+        "/private/tmp/yoosung-final-hai-1440.png",
+        "/private/tmp/yoosung-final-hai-390.png",
+        "/private/tmp/yoosung-final-speaknote-1440.png",
+        "/private/tmp/yoosung-final-speaknote-390.png",
+        "/private/tmp/yoosung-final-open-source-1440.png",
+        "/private/tmp/yoosung-final-open-source-390.png"
+      ],
+      "score": 95,
+      "threshold": 90,
+      "verdict": "pass",
+      "category_match": true,
+      "differences": [],
+      "suggestions": [],
+      "reasoning": "홈의 프레임 모서리를 고정 길이로 수정했다. 세 상세 페이지가 메인과 같은 글자·색·레이아웃 체계를 따르고, 모바일에서 역할 및 실적 텍스트와 이동 링크가 읽힌다.",
+      "next_actions": []
+    },
+    {
+      "reference": "기존 포트폴리오 톤과 요청된 대표 이미지·두 열·목차 배치",
+      "generated_screenshots": [
+        "/private/tmp/portfolio-update-carousel-hai-1440.png",
+        "/private/tmp/portfolio-update-carousel-speaknote-390.png",
+        "/private/tmp/portfolio-update-compact.png",
+        "/private/tmp/portfolio-update-sidebar.png"
+      ],
+      "score": 89,
+      "threshold": 90,
+      "verdict": "revise",
+      "category_match": true,
+      "differences": [
+        "390px에서 세 번째 프로젝트 선택 버튼 하나가 다음 줄로 밀린다."
+      ],
+      "suggestions": [
+        "선택 버튼에 한 줄 그리드를 사용하고 좁은 화면에서 긴 프로젝트명만 자연스럽게 줄바꿈한다."
+      ],
+      "reasoning": "지정된 도판, 두 열 하단과 사이드바는 요청에 맞는다. 좁은 화면의 선택 버튼 정렬에 불필요한 빈 공간이 있다.",
+      "next_actions": [
+        "모바일 선택기 정렬을 수정하고 전체 화면 너비를 다시 검증한다."
+      ]
+    },
+    {
+      "reference": "요청한 대표 이미지, 한 줄 모바일 선택기, 기술·활동 두 열, 상세 목차 아래 프로젝트 목록",
+      "generated_screenshots": [
+        "/private/tmp/portfolio-update-carousel-speaknote-390.png",
+        "/private/tmp/portfolio-update-carousel-open-source-1440.png",
+        "/private/tmp/portfolio-update-compact.png",
+        "/private/tmp/portfolio-update-sidebar.png"
+      ],
+      "score": 96,
+      "threshold": 90,
+      "verdict": "pass",
+      "category_match": true,
+      "differences": [],
+      "suggestions": [],
+      "reasoning": "모바일 선택기 세 항목과 재생 버튼이 한 줄에 정렬되고 세로 포스터 전체가 보인다. 데스크톱 하단 두 섹션과 상세 목차의 위계가 보이며 네 화면 너비에서 오버플로와 이동 오류가 없었다.",
+      "next_actions": []
+    },
+    {
+      "reference": "사용자의 전폭 히어로·고정 프로필 요청, 지정된 3개 원본 대표이미지",
+      "generated_screenshots": [
+        "/private/tmp/portfolio-wide-open-source-1440.png",
+        "/private/tmp/portfolio-wide-issue-320.png"
+      ],
+      "score": 87,
+      "threshold": 90,
+      "verdict": "revise",
+      "category_match": true,
+      "differences": [
+        "320px 프로필 영역에서 이메일 우측이 화면을 벗어남"
+      ],
+      "suggestions": [
+        "모바일에는 사진 왼쪽, 라벨·연락처 오른쪽 두 열을 사용한다."
+      ],
+      "reasoning": "데스크톱에서는 첫 화면이 양 끝까지 채워지고 이력이 바로 이어진다. 320px의 연락처는 현재 세 항목을 나란히 놓아 가로폭이 부족하다.",
+      "next_actions": [
+        "연락처 열을 재배치하고 다섯 너비에서 다시 검증한다."
+      ]
+    },
+    {
+      "reference": "전체 폭 히어로, 왼쪽 고정 연락처, 지정된 프로젝트 이미지 및 모바일 한 열 이력",
+      "generated_screenshots": [
+        "/private/tmp/portfolio-wide-open-source-1440.png",
+        "/private/tmp/portfolio-wide-hai-390.png",
+        "/private/tmp/portfolio-wide-final-320.png"
+      ],
+      "score": 95,
+      "threshold": 90,
+      "verdict": "pass",
+      "category_match": true,
+      "differences": [],
+      "suggestions": [],
+      "reasoning": "데스크톱 좌측 고정 프로필과 전체 폭 프로젝트 히어로가 맞닿으며 모바일은 프로젝트 다음에 연락처와 수상이 나온다. 320px에서 이메일이 온전히 표시되고 다섯 너비에서 스크롤 넘침과 대표 이미지 불일치가 없다.",
+      "next_actions": []
+    },
+    {
+      "reference": "기존 프로젝트 본문의 제목·간격·색상 및 AutoFineTuner 시연 영상의 실제 썸네일",
+      "generated_screenshots": [
+        "/private/tmp/portfolio-open-source-preview-1440.png",
+        "/private/tmp/portfolio-open-source-preview-390.png"
+      ],
+      "score": 92,
+      "threshold": 90,
+      "verdict": "pass",
+      "category_match": true,
+      "differences": [
+        "1440px 화면에서는 원본 480px 썸네일의 미세한 글자가 다소 흐리다."
+      ],
+      "suggestions": [
+        "같은 영상에서 더 높은 해상도의 공식 썸네일을 제공하면 교체한다."
+      ],
+      "reasoning": "본문 제목과 목차가 기존 문서 체계를 따르고 모바일에서 미리보기와 다음 섹션이 자연스럽게 이어진다. 16:9 미리보기의 재생 버튼이 두 화면 모두에서 선명하다.",
+      "next_actions": [
+        "공식 고해상도 썸네일 가용성을 확인한다."
+      ]
+    },
+    {
+      "reference": "포트폴리오 섹션 제목·간격·색상과 공식 시연 영상의 1280×720 썸네일",
+      "generated_screenshots": [
+        "/private/tmp/portfolio-open-source-preview-1440.png",
+        "/private/tmp/portfolio-open-source-preview-390.png"
+      ],
+      "score": 96,
+      "threshold": 90,
+      "verdict": "pass",
+      "category_match": true,
+      "differences": [],
+      "suggestions": [],
+      "reasoning": "영상 프레임이 데스크톱과 모바일에서 가로폭에 맞고 공식 고해상도 썸네일이 선명하다. 목차, 시연 영상 및 원래 문체의 회고가 기존 페이지 스타일로 이어진다.",
+      "next_actions": []
+    },
+    {
+      "reference": "기존 포트폴리오 상세 페이지, 제공된 Canva 원본의 실제 앱 화면과 도표, 프로필 바로 아래 다운로드 요구",
+      "generated_screenshots": [
+        "/private/tmp/portfolio-new-home-sunghyun-accounting-1440.png",
+        "/private/tmp/portfolio-new-home-undertone-390.png",
+        "/private/tmp/portfolio-new-detail-sunghyun-accounting-1440.png",
+        "/private/tmp/portfolio-new-detail-undertone-1440.png",
+        "/private/tmp/undertone-source-1125/undertone-results-320.png"
+      ],
+      "score": 95,
+      "threshold": 90,
+      "verdict": "pass",
+      "category_match": true,
+      "differences": [],
+      "suggestions": [],
+      "reasoning": "실제 제품 화면과 차분한 녹색 타이포그래피가 같은 프로젝트임을 보여 준다. 프로필 연락처 바로 아래에 PDF 버튼이 선명하고 네 화면 크기에서 본문, 표, 목차, 다섯 캐러셀 항목이 가로 넘침 없이 표시된다.",
+      "next_actions": []
+    }
+  ]
+}

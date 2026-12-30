@@ -1,0 +1,14 @@
+{
+  "session_id": "01a1ca57-96e9-71d3-af6b-4f9b7bc384f6",
+  "native_session_id": "01a1ca57-96e9-71d3-af6b-4f9b7bc384f6",
+  "started_at": "2026-11-11T11:21:43.672Z",
+  "cwd": "/Users/yujin/Desktop/web_projects/11_11",
+  "state_root": "/Users/yujin/Desktop/web_projects/11_11/.omx/state/sessions/01a1ca57-96e9-71d3-af6b-4f9b7bc384f6",
+  "pid": 13713,
+  "platform": "darwin",
+  "identity_schema_version": 2,
+  "process_identity": {
+    "platform": "darwin",
+    "birth": "1794395247.903622"
+  }
+}
