@@ -2,14 +2,15 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any, TypedDict
-from dotenv import load_dotenv
+
 from langchain_openai import ChatOpenAI
-from langgraph.graph import StateGraph, END
+from langgraph.graph import END, StateGraph
+
+from src.config import EVALUATION_MODEL_NAME as MODEL_NAME
+from src.config import TEMPERATURE, load_evaluation_env
 
 from .schemas import DomainJSON, ValidatorConfig
 from .table_extractor import StructuredDocument, extract_document_tables
-
-MODEL_NAME = "gpt-5.4"
 
 
 class ParseState(TypedDict, total=False):
@@ -38,7 +39,7 @@ def _extract_tables_node(state: ParseState) -> ParseState:
 
 
 def _llm_parse_node(state: ParseState) -> ParseState:
-    load_dotenv(".env")
+    load_evaluation_env()
     structured = state["structured_document"]
     config = state["config"]
     role = "GT 기준 정답" if state["is_gt"] else "검증 대상 결과"
@@ -70,7 +71,7 @@ GT 공란 목록관계 정책: {config.gt_blank_membership}
 구조화된 문서 테이블:
 {table_text}
 """
-    llm = ChatOpenAI(model=MODEL_NAME, temperature=0).with_structured_output(DomainJSON, method="function_calling")
+    llm = ChatOpenAI(model=MODEL_NAME, temperature=TEMPERATURE).with_structured_output(DomainJSON, method="function_calling")
     domain = llm.invoke(prompt)
     if not isinstance(domain, DomainJSON):
         domain = DomainJSON.model_validate(domain)

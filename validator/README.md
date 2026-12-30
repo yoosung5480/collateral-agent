@@ -92,7 +92,6 @@ Target Excel
 --output PATH                   기본값 validation_report.json
 --save-gt-json PATH             Excel로 파싱한 GT JSON을 별도 저장
 --save-target-json PATH         Target 파싱 결과 저장
---model MODEL_NAME              LLM 모델 지정
 --config PATH                   가중치 및 판정 설정 JSON
 --verbose
 ```
@@ -567,8 +566,7 @@ validator/
     semantic_judge.py
     scorer.py
     reporter.py
-config/
-    default.json
+../src/config.py
 tests/
     test_normalizer.py
     test_matcher.py
@@ -578,7 +576,7 @@ tests/
 
 Pydantic 모델을 사용해 Domain JSON을 검증한다.
 
-LLM API 키, 모델명 등은 코드에 하드코딩하지 말고 환경변수와 CLI 인자를 사용한다.
+인증 정보는 `validator/.env`에서, 평가 모델과 기본 가중치는 `src/config.py`에서 관리한다.
 
 ---
 
@@ -651,25 +649,17 @@ python validate.py --gt GT.json --target target.xlsx
 
 ## 설치
 
-Python 3.10 이상 환경에서 다음 패키지가 필요하다.
+프로젝트 루트에서 가상환경을 설치한 뒤 평가기 폴더로 이동한다.
 
 ```bash
-pip install openpyxl pydantic langchain langgraph langchain-openai python-dotenv pytest
+uv sync --locked --group test
+source .venv/bin/activate
+cd validator
 ```
 
 ## 환경변수
 
-LLM 자유서술 의미 동치 판정을 사용할 때는 `.env` 또는 셸 환경에 OpenAI API 키를 둔다.
-
-```bash
-OPENAI_API_KEY=...
-```
-
-모델은 CLI에서 지정할 수 있다.
-
-```bash
-python validate.py --gt GT.xlsx --target target.xlsx --model gpt-5.4
-```
+`validator/.env` 또는 셸에 `OPENAI_API_KEY`를 설정한다. 기본 모델과 평가 가중치는 [src/config.py](../src/config.py)에 있다. 다른 가중치로 실행할 때는 `--config`로 JSON 파일을 지정한다.
 
 ## 기본 실행
 
@@ -729,7 +719,7 @@ validator/matcher.py        # 의미 속성 기반 일대일 객체 매칭
 validator/semantic_judge.py # LangChain 기반 자유서술 LLM 동치 판정 및 캐시
 validator/scorer.py         # 원자 사실 비교와 영역별 Precision/Recall/F1
 validator/reporter.py       # JSON 리포트 저장 및 터미널 요약 출력
-config/default.json         # 기본 가중치/판정 설정
+../src/config.py            # 기본 가중치/판정 설정
 tests/                      # 정규화, 매칭, 스코어러, CLI 회귀 테스트
 ```
 
@@ -754,4 +744,4 @@ Excel
   -> Python은 Pydantic 검증 및 영역별 F1 가중합만 계산
 ```
 
-따라서 API 키와 LLM 모델이 없으면 검증은 성공하지 않는다. 기본 모델은 `VALIDATOR_MODEL` 환경변수 또는 `--model`로 지정하며, 생략 시 `gpt-5.4`를 사용한다.
+따라서 API 키와 LLM 모델이 없으면 검증은 성공하지 않는다. 평가 모델은 `src/config.py`의 `EVALUATION_MODEL_NAME`을 사용한다.

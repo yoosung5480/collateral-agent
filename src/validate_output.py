@@ -6,16 +6,13 @@ Allocation amount/balance columns (J,K,N,O) are intentionally ignored.
 from __future__ import annotations
 
 import argparse
-import math
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from openpyxl import load_workbook
 
-IGNORED_COLUMNS = {10, 11, 14, 15}  # 배분액, 배분잔액
-CHECK_ROWS = list(range(1, 61))
-CHECK_COLUMNS = list(range(1, 16))
+from src.config import CHECK_COLUMNS, CHECK_ROWS, IGNORED_COLUMNS
 
 
 def norm(value: Any) -> Any:
@@ -45,7 +42,14 @@ def compare(output_path: Path, gt_path: Path) -> list[str]:
             if row == 60 and col == 9 and isinstance(left, str) and left.startswith("=SUM("):
                 continue
             # Compare formulas in G60 as equivalent if both sum quantity column.
-            if row == 60 and col == 7 and isinstance(left, str) and isinstance(right, str) and left.startswith("=SUM(") and right.startswith("=SUM("):
+            if (
+                row == 60
+                and col == 7
+                and isinstance(left, str)
+                and isinstance(right, str)
+                and left.startswith("=SUM(")
+                and right.startswith("=SUM(")
+            ):
                 continue
             if left != right:
                 diffs.append(f"{out.cell(row, col).coordinate}: output={left!r}, gt={right!r}")

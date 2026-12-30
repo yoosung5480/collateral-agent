@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import math
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -20,11 +20,7 @@ from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langgraph.checkpoint.memory import InMemorySaver
 
-DEFAULT_THREAD_ID = "collateral-report-session"
-INDEX_FILENAME = "rag_index.json"
-REPORT_FILENAME = "initial_report.md"
-USAGE_FILENAME = "rag_usage_summary.json"
-EMBEDDING_USD_PER_1M_TOKENS = 0.02
+from src import config as settings
 
 
 @dataclass(frozen=True)
@@ -36,7 +32,7 @@ class RagChunk:
 
 
 def _now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def _money(value: Any) -> str:
@@ -242,7 +238,7 @@ class RagChatManager:
         embeddings: OpenAIEmbeddings,
         framework_output_dir: Path | None = None,
         cost_tracker: Any | None = None,
-        thread_id: str = DEFAULT_THREAD_ID,
+        thread_id: str = settings.RAG_THREAD_ID,
     ) -> None:
         self.pipeline_artifacts_dir = Path(pipeline_artifacts_dir)
         self.framework_output_dir = Path(framework_output_dir) if framework_output_dir is not None else None
@@ -267,15 +263,15 @@ class RagChatManager:
 
     @property
     def index_path(self) -> Path:
-        return self.rag_dir / INDEX_FILENAME
+        return self.rag_dir / settings.RAG_INDEX_FILENAME
 
     @property
     def report_path(self) -> Path:
-        return self.rag_dir / REPORT_FILENAME
+        return self.rag_dir / settings.RAG_REPORT_FILENAME
 
     @property
     def usage_path(self) -> Path:
-        return self.rag_dir / USAGE_FILENAME
+        return self.rag_dir / settings.RAG_USAGE_FILENAME
 
     def usage_summary(self) -> dict[str, Any]:
         if self.usage_path.exists():
@@ -289,8 +285,8 @@ class RagChatManager:
         }
 
     def _record_embedding_usage(self, *, stage: str, texts: list[str]) -> dict[str, Any]:
-        token_count = _token_count(texts, getattr(self.embeddings, "model", "text-embedding-3-small"))
-        cost = token_count * EMBEDDING_USD_PER_1M_TOKENS / 1_000_000
+        token_count = _token_count(texts, getattr(self.embeddings, "model", settings.EMBEDDING_MODEL_NAME))
+        cost = token_count * settings.EMBEDDING_USD_PER_1M_TOKENS / 1_000_000
         summary = self.usage_summary()
         summary["embeddingCallCount"] = int(summary.get("embeddingCallCount") or 0) + 1
         summary["embeddingTokens"] = int(summary.get("embeddingTokens") or 0) + token_count
@@ -336,7 +332,7 @@ class RagChatManager:
             self.build_index()
         return _load_json(self.index_path)
 
-    def retrieve(self, question: str, *, k: int = 8) -> list[dict[str, Any]]:
+    def retrieve(self, question: str, *, k: int = settings.RAG_TOP_K) -> list[dict[str, Any]]:
         index = self.load_index()
         query_vector = self.embeddings.embed_query(question)
         self._record_embedding_usage(stage="rag.embed_query", texts=[question])

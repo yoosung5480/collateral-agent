@@ -26,10 +26,10 @@ class FakeChatOpenAI:
         return FakeStructuredParser()
 
 
-def test_parse_excel_is_table_structured_llm(monkeypatch):
+def test_parse_excel_is_table_structured_llm(monkeypatch, target_workbook):
     import validator.parser as parser_module
     monkeypatch.setattr(parser_module, "ChatOpenAI", FakeChatOpenAI)
-    domain, derived = parse_excel("우리시스템/휴먼중공업 담보물배분표.xlsx", is_gt=False, config=ValidatorConfig())
+    domain, derived = parse_excel(target_workbook, is_gt=False, config=ValidatorConfig())
     assert MODEL_NAME == "gpt-5.4"
     assert domain.document_tables[0].table_id == "machine_register_1"
     assert derived[0]["derivation"] == "amount / quantity"
