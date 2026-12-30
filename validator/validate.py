@@ -1,12 +1,10 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-
-from dotenv import load_dotenv
 
 from validator.parser import MODEL_NAME, parse_excel
 from validator.reporter import print_summary, write_report
@@ -15,13 +13,9 @@ from validator.scorer import LLMScorer
 
 
 def load_config(path: str | None) -> ValidatorConfig:
-    default = Path("config/default.json")
-    data: dict[str, Any] = {}
-    if default.exists():
-        data.update(json.loads(default.read_text(encoding="utf-8")))
     if path:
-        data.update(json.loads(Path(path).read_text(encoding="utf-8")))
-    return ValidatorConfig.model_validate(data)
+        return ValidatorConfig.model_validate_json(Path(path).read_text(encoding="utf-8"))
+    return ValidatorConfig()
 
 
 def infer_gt_format(path: str, explicit: str) -> str:
@@ -47,7 +41,7 @@ def save_domain(domain: DomainJSON, path: str | None) -> None:
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="담보물배분표 gpt-5.4 테이블 구조 기반 의미 검증기")
+    p = argparse.ArgumentParser(description=f"담보물배분표 {MODEL_NAME} 테이블 구조 기반 의미 검증기")
     p.add_argument("--gt", required=True, help="GT Excel 또는 검수 고정 GT Domain JSON 경로")
     p.add_argument("--target", required=True, help="검증 대상 Excel 경로")
     p.add_argument("--gt-format", choices=["auto", "excel", "json"], default="auto")
@@ -60,7 +54,6 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    load_dotenv(".env")
     args = build_arg_parser().parse_args(argv)
     config = load_config(args.config)
     gt_format = infer_gt_format(args.gt, args.gt_format)

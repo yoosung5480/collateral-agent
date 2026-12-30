@@ -10,25 +10,27 @@ from __future__ import annotations
 import contextvars
 import json
 import math
-import os
 import threading
 import time
+from collections.abc import Iterator
 from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 from uuid import UUID
 
 from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.outputs import LLMResult
 
+from src import config
+
 _STAGE: contextvars.ContextVar[str] = contextvars.ContextVar("llm_cost_stage", default="unknown")
 
 
 def _now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def _safe_float(value: Any) -> float | None:
@@ -77,7 +79,7 @@ class PricingCatalog:
     def __init__(self, pricing_path: Path) -> None:
         self.pricing_path = pricing_path
         self.raw = self._load(pricing_path)
-        self.usd_krw_rate = _safe_float(os.getenv("USD_KRW_RATE"))
+        self.usd_krw_rate = _safe_float(config.USD_KRW_RATE)
         if self.usd_krw_rate is None:
             self.usd_krw_rate = _safe_float(self.raw.get("usd_krw_rate"))
         self.models: dict[str, dict[str, Any]] = dict(self.raw.get("models") or {})

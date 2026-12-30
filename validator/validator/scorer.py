@@ -2,13 +2,15 @@ from __future__ import annotations
 
 import json
 from typing import Any
-from dotenv import load_dotenv
+
 from langchain_openai import ChatOpenAI
+
+from src.config import EVALUATION_MODEL_NAME as MODEL_NAME
+from src.config import EVALUATION_WEIGHTS, TEMPERATURE, load_evaluation_env
 
 from .schemas import DomainJSON, LLMValidationResult, ValidationReport, ValidatorConfig
 
-MODEL_NAME = "gpt-5.4"
-CATEGORIES = ["collateral_structure", "lien_relations", "financial_values", "property_details", "machine_details", "list_memberships"]
+CATEGORIES = tuple(EVALUATION_WEIGHTS)
 
 
 class LLMScorer:
@@ -22,7 +24,7 @@ class LLMScorer:
         self.config = config
 
     def score(self, gt: DomainJSON, target: DomainJSON, *, metadata: dict[str, Any], derived_values: list[dict[str, Any]]) -> ValidationReport:
-        load_dotenv(".env")
+        load_evaluation_env()
         llm_result = self._invoke_evaluator(gt, target)
         category_scores = {item.category: item.model_dump(exclude={"category"}) for item in llm_result.category_evaluations}
         weighted = sum(float(category_scores[name]["f1"]) * getattr(self.config.weights, name) for name in CATEGORIES)
@@ -88,7 +90,7 @@ GT Domain JSON:
 Target Domain JSON:
 {target.model_dump_json(indent=2)}
 """
-        llm = ChatOpenAI(model=MODEL_NAME, temperature=0).with_structured_output(LLMValidationResult, method="function_calling")
+        llm = ChatOpenAI(model=MODEL_NAME, temperature=TEMPERATURE).with_structured_output(LLMValidationResult, method="function_calling")
         result = llm.invoke(prompt)
         if not isinstance(result, LLMValidationResult):
             result = LLMValidationResult.model_validate(result)

@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 from typing import Any, Literal
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from src import config
 
 State = Literal["included", "not_included", "unknown"]
 Status = Literal["match", "partial", "contradiction", "missing", "extra", "unknown"]
@@ -124,12 +127,12 @@ class DomainJSON(BaseModel):
 
 
 class Weights(BaseModel):
-    collateral_structure: float = 0.15
-    lien_relations: float = 0.20
-    financial_values: float = 0.20
-    property_details: float = 0.15
-    machine_details: float = 0.15
-    list_memberships: float = 0.15
+    collateral_structure: float = config.EVALUATION_WEIGHTS["collateral_structure"]
+    lien_relations: float = config.EVALUATION_WEIGHTS["lien_relations"]
+    financial_values: float = config.EVALUATION_WEIGHTS["financial_values"]
+    property_details: float = config.EVALUATION_WEIGHTS["property_details"]
+    machine_details: float = config.EVALUATION_WEIGHTS["machine_details"]
+    list_memberships: float = config.EVALUATION_WEIGHTS["list_memberships"]
 
     @model_validator(mode="after")
     def sum_to_one(self) -> "Weights":
@@ -141,8 +144,8 @@ class Weights(BaseModel):
 
 class ValidatorConfig(BaseModel):
     weights: Weights = Field(default_factory=Weights)
-    gt_blank_membership: Literal["not_included", "unknown"] = "not_included"
-    llm_cache_path: str = ".omx/llm_judgement_cache.json"
+    gt_blank_membership: Literal["not_included", "unknown"] = config.GT_BLANK_MEMBERSHIP
+    llm_cache_path: str = config.EVALUATION_CACHE_PATH
 
 
 class ObjectMatch(BaseModel):

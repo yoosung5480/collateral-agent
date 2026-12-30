@@ -15,8 +15,8 @@ def test_extracts_business_tables_from_example_gt():
     assert "Over head Crane" in doc.tables[3].to_prompt_text()
 
 
-def test_extracts_business_tables_from_target_without_cell_coordinate_dump():
-    doc = extract_document_tables("우리시스템/휴먼중공업 담보물배분표.xlsx")
+def test_extracts_business_tables_from_target_without_cell_coordinate_dump(target_workbook):
+    doc = extract_document_tables(target_workbook)
     text = doc.to_prompt_text()
     assert "real_estate_1" in text
     assert "machine_register_1" in text
